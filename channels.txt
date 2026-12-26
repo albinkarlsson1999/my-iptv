@@ -1,3 +1,11 @@
+# One channel ID per line. Lines starting with # is ignored.
+#
+# Find ids in https://iptv-org.github.io/iptv/index.m3u
+# Copy the value of tvg-id and include @HD or @SD
+# The order here is the order in the playlist
+
+
+# Swedish channels
 SVT1.se@HD
 SVT2.se@HD
 SVTBarnSVT24.se@SD

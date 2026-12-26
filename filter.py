@@ -12,7 +12,7 @@ wanted = []
 with open("channels.txt", encoding="utf-8") as f:
     for line in f:
         channel = line.strip()
-        if channel != "":
+        if channel != "" and not channel.startswith("#"):
             wanted.append(channel)
 
 
