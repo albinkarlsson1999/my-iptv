@@ -1,9 +1,10 @@
+import sys
 from urllib.request import urlopen
 import os
 from dotenv import load_dotenv
 
 load_dotenv()
-url = os.getenv("PLAYLIST_URL")
+url = os.getenv("PLAYLIST_URL", "https://iptv-org.github.io/iptv/index.m3u")
 urlTimeout = int(os.getenv("PLAYLIST_TIMEOUT", "30"))
 
 # Read the channel ids that we want from channels.txt
@@ -43,3 +44,13 @@ for line in text.splitlines():
 if not channels:
     sys.exit("No channels found. playlist.m3u is not changed")
 
+# Write playlist to file
+with open("playlist.m3u", "w", encoding="utf-8") as f:
+    f.write("#EXTM3U\n")
+    for channel in wanted:
+        if channel in channels:
+            f.write("\n".join(channels[channel]) + "\n")
+        else:
+            print(f"Warning: {channel} was not found")
+
+print(f"Wrote {len(channels)} of {len(wanted)} channels")
