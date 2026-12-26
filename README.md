@@ -4,6 +4,8 @@ Self-updating IPTV playlist with only the channels you want. Filtered from [iptv
 
 A GitHub Action runs every night and whenever `channels.txt` changes. It downloads the full iptv-org playlist and saves only your channels to `playlist.m3u`.
 
+Prefer a web interface? Try [my-iptv-web](https://github.com/albinkarlsson1999/my-iptv-web) to search for channels and save them to your playlist.
+
 ## Setup
 
 1. Fork this repo and enable workflows under the **Actions** tab.
