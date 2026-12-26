@@ -26,3 +26,20 @@ def get_id(line):
 
 with urlopen(url, timeout=urlTimeout) as response:
     text = response.read().decode("utf-8")
+
+# Collect the lines belonging to each wanted channel
+channels = {}
+current_id = None
+
+for line in text.splitlines():
+    if line.startswith("#EXTINF"):
+        current_id = get_id(line)
+        if current_id in wanted:
+            channels[current_id] = [line]
+    elif current_id in wanted:
+        channels[current_id].append(line)
+
+# Never overwrite playlist with empty list
+if not channels:
+    sys.exit("No channels found. playlist.m3u is not changed")
+
