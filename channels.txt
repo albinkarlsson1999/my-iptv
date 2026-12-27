@@ -10,3 +10,4 @@ SVT1.se@HD
 SVT2.se@HD
 SVTBarnSVT24.se@SD
 Kunskapskanalen.se@HD
+TV4.se@SD
